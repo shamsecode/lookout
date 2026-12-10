@@ -1,53 +1,70 @@
-# Lookout — Cross-Platform Salon Booking Marketplace
+# Lookout — Cross-Platform Salon Booking Marketplace (India)
 
-A single-codebase **Expo (React Native + Web)** application for discovering independent salons, comparing stylists and services, reserving real-time appointment slots, and managing bookings across **Web, iOS, and Android**, powered by **Firebase Authentication** and **Cloud Firestore**.
+A single-codebase **Expo (React Native + Web)** application for discovering nearby salons across India, comparing stylists and transparent **INR (`₹`)** service menus, booking real-time appointment slots, and onboarding verified salon partners — powered by **Firebase Authentication** and **Cloud Firestore**.
+
+- **Live Web App (Render)**: https://lookout-salon-web.onrender.com
+- **Android App (Google Play Internal Testing)**: https://play.google.com/apps/internaltest/4700097314980196095
+- **Privacy Policy**: https://lookout-salon-web.onrender.com/privacy
+
+![Lookout Feature Graphic](./play-store-assets/feature-graphic-1024x500.png)
 
 ## Features
 
-- **Marketplace Discovery (`Explore`)**: Live search across salons, services, stylists, and neighborhoods; category filtering; Open Now & Saved filters; sorting by rating, distance, or starting price.
-- **Salon Detail (`/salon/[id]`)**: Salon overview, highlights, interactive multi-service selector, stylist roster, and sticky booking summary (side panel on desktop web, bottom bar on mobile).
-- **Booking & Rescheduling (`/book/[salonId]`)**: Choose "Any Available Stylist" or a preferred specialist, 14-day interactive date strip, real-time slot availability (`salonSlots` prevents double booking), stylist notes, and instant confirmation receipt with reference code (`LK-XXXXXX`).
-- **My Appointments (`/bookings`)**: Upcoming vs. Past & Cancelled tabs with one-click Reschedule, Cancel (releasing the slot), and Book Again actions.
-- **Responsive Cross-Platform UI**: Desktop web top navigation + multi-column grids and split booking views; mobile bottom tab navigation + sticky bottom action bars.
-- **Dual Mode (Firebase Live + Instant Demo Mode)**: Runs out-of-the-box with local `AsyncStorage` persistence and pre-seeded salons/bookings until Firebase credentials are added to `.env`.
+- **Nearby Salon Discovery (`Explore`)**:
+  - Cross-platform GPS detection (`expo-location` + Web Geolocation with reverse geocoding), live Haversine distance calculation (`m` / `km` away), configurable nearby search radius (`5–50 km`), and an Indian city switcher (`Mumbai`, `Bengaluru`, `New Delhi`, `Gurugram`, `Hyderabad`, `Pune`, `Chennai`, `Kolkata`).
+  - Live search across salons, services, stylists, neighborhoods, and cities; category filtering; `Open now` and `Saved` filters; sorting by `Nearest`, `Top rated`, or `Price`.
+- **Salon Detail (`/salon/[id]`)**:
+  - Verified studio highlights, interactive multi-service selector with **INR (`₹`)** pricing, stylist roster, and a responsive sticky booking summary (side panel on desktop web, bottom bar on mobile).
+- **Real-Time Booking & Rescheduling (`/book/[salonId]`)**:
+  - Pick **Any Available Stylist** or a specific specialist, 14-day interactive date strip, live booked/past slot blocking (`salonSlots` atomic locks prevent double booking), stylist notes, and instant confirmation receipt (`LK-XXXXXX`).
+- **My Appointments (`/bookings`)**:
+  - `Upcoming` and `Past & Cancelled` tabs with **Reschedule**, **Cancel** (releasing the slot), and **Book Again** actions.
+- **Partner Onboarding & Verification (`/partner/apply`, `/admin`)**:
+  - Indian salon owners can submit their studio profile, INR menu, stylists, and India business KYC (Shop & Establishment / Gumasta, Trade License, MSME / Udyam, PAN, optional GSTIN) into private `salonApplications`.
+  - Protected **Admin Verification Queue** (Firebase `admin: true` custom claim) to review KYC and atomically publish verified listings.
+- **Light & Dark Mode**:
+  - Persistent warm editorial Light & Dark themes (`ThemeContext`) with instant sun/moon toggle across desktop and mobile.
+- **Google Play Store Compliance**:
+  - Hosted Privacy Policy (`/privacy`) with Ads/AdMob & Advertising ID disclosures, in-app **Delete Account**, and strict Firestore Security Rules (`firestore.rules`).
 
-## Quick Start
+## Tech Stack
+
+- **Frontend**: Expo SDK 58, React Native 0.88, React Native Web, Expo Router, TypeScript
+- **Backend**: Firebase Authentication (Email/Password), Cloud Firestore (`asia-south1`), hardened `firestore.rules` & composite indexes
+- **Hosting & Mobile Builds**: Render Static Sites (`render.yaml`, auto-deploy from `main`) + Expo EAS Build (`eas.json`)
+
+## Local Development
 
 ```bash
 npm install
+cp .env.example .env   # Fill in your EXPO_PUBLIC_FIREBASE_* values
 
-# Run Web app
-npm run web
-
-# Run iOS simulator / Android emulator / Expo Go
-npm run ios
-npm run android
-npm start
+npm run web            # Web app (http://localhost:8081)
+npm run android        # Android Emulator / device
+npm run ios            # iOS Simulator
+npm start              # Expo Go / Metro menu
 ```
 
-## Connecting Firebase (Auth + Cloud Firestore)
-
-1. Copy `.env.example` to `.env` and fill in your Firebase Web App config:
-   ```bash
-   cp .env.example .env
-   ```
-   You can fetch your config via CLI:
-   ```bash
-   npx -y firebase-tools@latest apps:sdkconfig WEB <APP_ID> --project <PROJECT_ID>
-   ```
-2. Enable **Email/Password** authentication in your Firebase project (or deploy `firebase.json` auth config).
-3. Deploy Firestore Security Rules (`firestore.rules`) and composite indexes (`firestore.indexes.json`):
-   ```bash
-   npx -y firebase-tools@latest use <PROJECT_ID>
-   npx -y firebase-tools@latest deploy --only firestore
-   ```
-4. Restart Expo (`npm run web` or `npm start`). The top badge automatically switches from **Demo** to **Firebase**.
-5. To populate the `salons` collection in Firestore, sign in with an admin account (custom claim `admin: true`) and tap **Seed Sample Salons to Firestore** in the Profile tab (or import `src/data/seedSalons.ts`).
-
-## Scripts
+## Build, Lint & Deploy
 
 ```bash
-npm run typecheck   # TypeScript check (tsc --noEmit)
-npm run lint        # Expo ESLint check
-npx expo export --platform web  # Production web build
+npm run typecheck      # TypeScript check (tsc --noEmit)
+npm run lint           # Expo ESLint check
+npm run build:web      # Production web export to dist/
+
+# Deploy Firestore security rules & indexes
+npx -y firebase-tools@latest deploy --only firestore
+
+# Cloud Android Play Store build (.aab) & shareable APK
+npx -y eas-cli@latest build --platform android --profile production
+npx -y eas-cli@latest build --platform android --profile preview
+```
+
+## Granting Admin Access
+
+To grant an account `admin: true` for the Admin Verification Queue (`/admin`):
+
+```bash
+GOOGLE_APPLICATION_CREDENTIALS=/path/to/serviceAccountKey.json \
+  node scripts/set-admin.mjs <admin-email-or-uid>
 ```
