@@ -39,6 +39,10 @@ firebase-debug.log
 # typescript
 *.tsbuildinfo
 
+# local release binaries
+*.aab
+*.apk
+
 # generated native folders
 /ios
 /android
