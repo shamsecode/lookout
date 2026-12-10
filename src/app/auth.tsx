@@ -157,6 +157,13 @@ export default function AuthScreen() {
                 onPress={handleSubmit}
                 style={{ marginTop: 6 }}
               />
+
+              <Pressable onPress={() => router.push('/privacy')} style={styles.privacyLink}>
+                <Text style={styles.privacyText}>
+                  By continuing, you agree to Lookout&apos;s{' '}
+                  <Text style={styles.privacyUnderline}>Privacy Policy</Text>.
+                </Text>
+              </Pressable>
             </View>
           </View>
         </ScrollView>
@@ -308,5 +315,18 @@ const createStyles = (colors: ThemeColors) =>
     color: colors.danger,
     fontWeight: '600',
     flex: 1,
+  },
+  privacyLink: {
+    alignItems: 'center',
+    paddingTop: 4,
+  },
+  privacyText: {
+    fontSize: 12.5,
+    color: colors.inkMuted,
+    textAlign: 'center',
+  },
+  privacyUnderline: {
+    color: colors.accent,
+    fontWeight: '600',
   },
 });

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useMemo } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { ThemeToggleButton } from '@/components/ThemeToggleButton';
@@ -13,11 +13,36 @@ import { fontFamily, radius, shadows, ThemeColors } from '@/theme/tokens';
 import { isBookingUpcoming } from '@/utils/date';
 
 export default function ProfileScreen() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, deleteAccount } = useAuth();
   const { salons, bookings } = useBookings();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { isWide, maxContainerWidth, horizontalPadding } = useResponsive();
+
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
+  const handleConfirmDelete = async () => {
+    setDeleteError('');
+    setDeleting(true);
+    try {
+      await deleteAccount();
+      setDeleteModalOpen(false);
+      router.replace('/');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('requires-recent-login')) {
+        setDeleteError(
+          'For your security, please sign out and sign back in before deleting your account.'
+        );
+      } else {
+        setDeleteError(msg || 'Unable to delete account right now.');
+      }
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const favoriteSalons = salons.filter((s) => user?.favoriteSalonIds.includes(s.id));
   const upcomingCount = bookings.filter(
@@ -143,8 +168,68 @@ export default function ProfileScreen() {
               <Ionicons name="chevron-forward" size={18} color={colors.inkMuted} />
             </Pressable>
           ) : null}
+          {/* Privacy Policy */}
+          <Pressable
+            onPress={() => router.push('/privacy')}
+            style={({ pressed }) => [styles.actionRow, pressed && { opacity: 0.82 }]}
+          >
+            <Ionicons name="document-text-outline" size={20} color={colors.inkSecondary} />
+            <Text style={styles.actionText}>Privacy Policy</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.inkMuted} />
+          </Pressable>
+
+          {/* Delete Account (Google Play Store compliance) */}
+          {user ? (
+            <Pressable
+              onPress={() => {
+                setDeleteError('');
+                setDeleteModalOpen(true);
+              }}
+              style={({ pressed }) => [styles.actionRow, pressed && { opacity: 0.82 }]}
+            >
+              <Ionicons name="trash-outline" size={20} color={colors.danger} />
+              <Text style={[styles.actionText, { color: colors.danger }]}>Delete Account</Text>
+              <Ionicons name="chevron-forward" size={18} color={colors.inkMuted} />
+            </Pressable>
+          ) : null}
         </View>
       </ScrollView>
+
+      <Modal
+        visible={deleteModalOpen}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setDeleteModalOpen(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalIcon}>
+              <Ionicons name="warning-outline" size={24} color={colors.danger} />
+            </View>
+            <Text style={styles.modalTitle}>Delete your account?</Text>
+            <Text style={styles.modalSub}>
+              This permanently deletes your Lookout login, personal profile, and saved salons. This
+              action cannot be undone.
+            </Text>
+            {deleteError ? <Text style={styles.deleteErrText}>{deleteError}</Text> : null}
+            <View style={styles.modalActions}>
+              <Button
+                title="Cancel"
+                variant="outline"
+                onPress={() => setDeleteModalOpen(false)}
+                style={{ flex: 1 }}
+              />
+              <Button
+                title="Delete Permanently"
+                variant="danger"
+                loading={deleting}
+                onPress={handleConfirmDelete}
+                style={{ flex: 1 }}
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -328,5 +413,54 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: 15,
       fontWeight: '700',
       color: colors.ink,
+    },
+    modalBackdrop: {
+      flex: 1,
+      backgroundColor: colors.overlay,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 20,
+    },
+    modalCard: {
+      width: '100%',
+      maxWidth: 420,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      padding: 24,
+      alignItems: 'center',
+      gap: 10,
+      ...shadows.elevated,
+    },
+    modalIcon: {
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      backgroundColor: colors.dangerSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    modalTitle: {
+      fontFamily: fontFamily.display,
+      fontSize: 21,
+      fontWeight: '700',
+      color: colors.ink,
+    },
+    modalSub: {
+      fontSize: 14,
+      lineHeight: 20,
+      color: colors.inkSecondary,
+      textAlign: 'center',
+    },
+    deleteErrText: {
+      fontSize: 13,
+      color: colors.danger,
+      fontWeight: '600',
+      textAlign: 'center',
+    },
+    modalActions: {
+      flexDirection: 'row',
+      gap: 10,
+      width: '100%',
+      marginTop: 8,
     },
   });

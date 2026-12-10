@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -305,6 +306,11 @@ export async function loadUserProfileFromFirestore(uid: string): Promise<Partial
     phone: data.phone ?? '',
     favoriteSalonIds: Array.isArray(data.favoriteSalonIds) ? data.favoriteSalonIds : [],
   };
+}
+
+export async function deleteUserProfileFromFirestore(uid: string): Promise<void> {
+  if (!firestoreDb) return;
+  await deleteDoc(doc(firestoreDb, 'users', uid));
 }
 
 // ============================================================================

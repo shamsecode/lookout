@@ -1,0 +1,53 @@
+[debug] [2026-12-10T13:13:31.178Z] ----------------------------------------------------------------------
+[debug] [2026-12-10T13:13:31.180Z] Command:       /Users/mdshamse/.nvm/versions/node/v24.19.0/bin/node /Users/mdshamse/.npm/_npx/ba4f1959e38407b5/node_modules/.bin/firebase deploy --only firestore:rules --project lookout-salon-7429 --non-interactive
+[debug] [2026-12-10T13:13:31.180Z] CLI Version:   15.39.0
+[debug] [2026-12-10T13:13:31.180Z] Platform:      darwin
+[debug] [2026-12-10T13:13:31.180Z] Node Version:  v24.19.0
+[debug] [2026-12-10T13:13:31.180Z] Detected Agent: antigravity
+[debug] [2026-12-10T13:13:31.180Z] Time:          Thu Dec 10 2026 18:43:31 GMT+0530 (India Standard Time)
+[debug] [2026-12-10T13:13:31.180Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-10T13:13:32.013Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-10T13:13:32.013Z] > authorizing via signed-in user (shamse.code@gmail.com)
+[debug] [2026-12-10T13:13:32.013Z] [iam] checking project lookout-salon-7429 for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-10T13:13:32.027Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:32.028Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:32.028Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/lookout-salon-7429:testIamPermissions [none]
+[debug] [2026-12-10T13:13:32.028Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/lookout-salon-7429:testIamPermissions  x-goog-user-project=lookout-salon-7429
+[debug] [2026-12-10T13:13:32.028Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lookout-salon-7429:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-10T13:13:33.575Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/lookout-salon-7429:testIamPermissions 200
+[debug] [2026-12-10T13:13:33.575Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lookout-salon-7429:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'lookout-salon-7429'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-10T13:13:33.579Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:33.579Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:33.579Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/lookout-salon-7429/databases/(default) [none]
+[debug] [2026-12-10T13:13:33.836Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/lookout-salon-7429/databases/(default) 200
+[debug] [2026-12-10T13:13:33.836Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/lookout-salon-7429/databases/(default) {"name":"projects/lookout-salon-7429/databases/(default)","uid":"e734c43e-264b-4fad-a7c4-948401d7f6bd","createTime":"2026-12-10T12:01:41.518131Z","updateTime":"2026-12-10T12:01:41.518131Z","locationId":"asia-south1","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-10T12:13:33.807784Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"j","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IKvUy731yJgDMP6CgrjlyJgD"}
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-12-10T13:13:33.837Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:33.837Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:33.838Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429:test [none]
+[debug] [2026-12-10T13:13:33.838Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429:test [omitted]
+[debug] [2026-12-10T13:13:35.522Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429:test 200
+[debug] [2026-12-10T13:13:35.522Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429:test {}
+[info] ✔  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-12-10T13:13:35.524Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:35.524Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:35.524Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/releases pageSize=10&pageToken=
+[debug] [2026-12-10T13:13:36.929Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/releases 200
+[debug] [2026-12-10T13:13:36.929Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/releases {"releases":[{"name":"projects/lookout-salon-7429/releases/cloud.firestore","rulesetName":"projects/lookout-salon-7429/rulesets/a77fa876-3590-41c9-af93-5c9ec978f28a","createTime":"2026-12-10T12:01:50.431325Z","updateTime":"2026-12-10T12:43:42.269960Z"}]}
+[debug] [2026-12-10T13:13:36.930Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:36.930Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:36.933Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/rulesets/a77fa876-3590-41c9-af93-5c9ec978f28a [none]
+[debug] [2026-12-10T13:13:38.427Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/rulesets/a77fa876-3590-41c9-af93-5c9ec978f28a 200
+[debug] [2026-12-10T13:13:38.427Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/rulesets/a77fa876-3590-41c9-af93-5c9ec978f28a [omitted]
+[info] i  firestore: uploading rules firestore.rules... 
+[debug] [2026-12-10T13:13:38.429Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:38.429Z] Checked if tokens are valid: true, expires at: 1796910188153
+[debug] [2026-12-10T13:13:38.429Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/rulesets [none]
+[debug] [2026-12-10T13:13:38.429Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/lookout-salon-7429/rulesets [omitted]

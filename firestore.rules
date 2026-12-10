@@ -71,7 +71,7 @@ rules_version = '2';
 //
 // Collection: users/{userId}
 // Document ID: Firebase Auth UID (matches request.auth.uid)
-// Access: Private customer profile (contains PII). Owner-only get/create/update; list & delete denied.
+// Access: Private customer profile (contains PII). Owner-only get/create/update/delete; list denied.
 // Fields:
 //   - displayName: string (required, 0..100 chars)
 //   - email: string (required, 1..200 chars, valid email format)
@@ -500,7 +500,7 @@ service cloud.firestore {
                        isValidUser(request.resource.data) &&
                        areImmutableFieldsUnchanged(['createdAt']) &&
                        request.resource.data.updatedAt == request.time;
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // 3. Private customer appointment bookings (contains customer PII)

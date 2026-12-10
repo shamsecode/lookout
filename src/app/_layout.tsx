@@ -23,6 +23,7 @@ function RootNavigator() {
         <Stack.Screen name="book/[salonId]" />
         <Stack.Screen name="partner/apply" />
         <Stack.Screen name="admin" />
+        <Stack.Screen name="privacy" />
         <Stack.Screen
           name="auth"
           options={{

@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
@@ -8,6 +9,7 @@ import {
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { firebaseAuth } from '@/services/firebase';
 import {
+  deleteUserProfileFromFirestore,
   loadUserProfileFromFirestore,
   syncUserProfileToFirestore,
 } from '@/services/salonRepository';
@@ -19,6 +21,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
   toggleFavoriteSalon: (salonId: string) => Promise<void>;
   refreshClaims: () => Promise<boolean>;
 }
@@ -107,6 +110,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    const fbUser = firebaseAuth?.currentUser;
+    if (!fbUser) {
+      throw new Error('You must be signed in to delete your account.');
+    }
+    try {
+      await deleteUserProfileFromFirestore(fbUser.uid);
+    } catch {
+      // Proceed even if profile doc wasn't created yet
+    }
+    await deleteUser(fbUser);
+    setUser(null);
+  }, []);
+
   const toggleFavoriteSalon = useCallback(
     async (salonId: string) => {
       if (!user) return;
@@ -142,6 +159,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signIn,
         signUp,
         signOut,
+        deleteAccount,
         toggleFavoriteSalon,
         refreshClaims,
       }}
