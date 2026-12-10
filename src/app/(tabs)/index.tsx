@@ -396,6 +396,15 @@ export default function ExploreScreen() {
               <Text style={styles.partnerBtnText}>List Your Salon</Text>
             </Pressable>
           </View>
+
+          {/* Footer Legal Link */}
+          <View style={styles.footerLinks}>
+            <Text style={styles.footerBrand}>© 2026 Lookout India</Text>
+            <Text style={styles.footerDot}>·</Text>
+            <Pressable onPress={() => router.push('/privacy')} hitSlop={8}>
+              <Text style={styles.footerLink}>Privacy Policy</Text>
+            </Pressable>
+          </View>
         </View>
       </ScrollView>
 
@@ -771,5 +780,25 @@ const createStyles = (colors: ThemeColors) =>
     color: colors.onInk,
     fontSize: 14,
     fontWeight: '600',
+  },
+  footerLinks: {
+    marginTop: 22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  footerBrand: {
+    fontSize: 12.5,
+    color: colors.inkMuted,
+  },
+  footerDot: {
+    fontSize: 12.5,
+    color: colors.inkMuted,
+  },
+  footerLink: {
+    fontSize: 12.5,
+    fontWeight: '600',
+    color: colors.accent,
   },
 });
