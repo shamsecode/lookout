@@ -14,10 +14,8 @@
     "android": {
       "package": "com.lookout.salonbooking",
       "adaptiveIcon": {
-        "backgroundColor": "#FAF8F5",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#1C1917",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
