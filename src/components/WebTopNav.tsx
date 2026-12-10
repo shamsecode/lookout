@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, usePathname } from 'expo-router';
 import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ThemeToggleButton } from '@/components/ThemeToggleButton';
+import { openPlayStore } from '@/constants/links';
 import { useAuth } from '@/context/AuthContext';
 import { useBookings } from '@/context/BookingContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -81,6 +82,16 @@ export function WebTopNav() {
         </View>
 
         <View style={styles.right}>
+          {Platform.OS === 'web' ? (
+            <Pressable
+              onPress={openPlayStore}
+              style={({ pressed }) => [styles.appBtn, pressed && { opacity: 0.82 }]}
+              accessibilityLabel="Get Lookout on Google Play"
+            >
+              <Ionicons name="logo-google-playstore" size={15} color={colors.accent} />
+              <Text style={styles.appBtnText}>Get App</Text>
+            </Pressable>
+          ) : null}
           <ThemeToggleButton />
           {user ? (
             <Pressable
@@ -192,6 +203,22 @@ const createStyles = (colors: ThemeColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
+    },
+    appBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingVertical: 8,
+      paddingHorizontal: 13,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: colors.borderStrong,
+      backgroundColor: colors.bg,
+    },
+    appBtnText: {
+      fontSize: 13,
+      fontWeight: '700',
+      color: colors.ink,
     },
     userPill: {
       flexDirection: 'row',

@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -16,6 +17,7 @@ import { CategoryStrip } from '@/components/CategoryStrip';
 import { LocationPickerModal } from '@/components/LocationPickerModal';
 import { SalonCard } from '@/components/SalonCard';
 import { ThemeToggleButton } from '@/components/ThemeToggleButton';
+import { openPlayStore } from '@/constants/links';
 import { useAuth } from '@/context/AuthContext';
 import { useBookings } from '@/context/BookingContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -380,6 +382,28 @@ export default function ExploreScreen() {
             </View>
           )}
 
+          {/* Android App Download Banner (Web only) */}
+          {Platform.OS === 'web' ? (
+            <View style={styles.appBanner}>
+              <View style={styles.appBannerIcon}>
+                <Ionicons name="logo-google-playstore" size={24} color={colors.white} />
+              </View>
+              <View style={{ flex: 1, gap: 3 }}>
+                <Text style={styles.appBannerTitle}>Get the Lookout Android App</Text>
+                <Text style={styles.appBannerSub}>
+                  Install Lookout from Google Play for faster nearby booking and instant access to your appointments.
+                </Text>
+              </View>
+              <Pressable
+                onPress={openPlayStore}
+                style={({ pressed }) => [styles.playBtn, pressed && { opacity: 0.88 }]}
+              >
+                <Ionicons name="logo-google-playstore" size={16} color={colors.white} />
+                <Text style={styles.playBtnText}>Get on Google Play</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
           {/* Partner CTA Banner */}
           <View style={styles.partnerBanner}>
             <View style={{ flex: 1, gap: 4 }}>
@@ -400,6 +424,14 @@ export default function ExploreScreen() {
           {/* Footer Legal Link */}
           <View style={styles.footerLinks}>
             <Text style={styles.footerBrand}>© 2026 Lookout India</Text>
+            {Platform.OS === 'web' ? (
+              <>
+                <Text style={styles.footerDot}>·</Text>
+                <Pressable onPress={openPlayStore} hitSlop={8}>
+                  <Text style={styles.footerLink}>Android App</Text>
+                </Pressable>
+              </>
+            ) : null}
             <Text style={styles.footerDot}>·</Text>
             <Pressable onPress={() => router.push('/privacy')} hitSlop={8}>
               <Text style={styles.footerLink}>Privacy Policy</Text>
@@ -741,8 +773,55 @@ const createStyles = (colors: ThemeColors) =>
     fontSize: 13.5,
     fontWeight: '600',
   },
+  appBanner: {
+    marginTop: 28,
+    backgroundColor: colors.surfaceWarm,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.warmBorder,
+    padding: 20,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 16,
+    ...shadows.subtle,
+  },
+  appBannerIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.md,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  appBannerTitle: {
+    fontFamily: fontFamily.display,
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.ink,
+  },
+  appBannerSub: {
+    fontSize: 13.5,
+    lineHeight: 20,
+    color: colors.inkSecondary,
+    maxWidth: 520,
+  },
+  playBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.accent,
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: radius.pill,
+  },
+  playBtnText: {
+    color: colors.white,
+    fontSize: 14,
+    fontWeight: '700',
+  },
   partnerBanner: {
-    marginTop: 32,
+    marginTop: 18,
     backgroundColor: colors.surface,
     borderRadius: radius.xl,
     borderWidth: 1,
